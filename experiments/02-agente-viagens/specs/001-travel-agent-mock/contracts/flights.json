@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "flights.search contract — mock e API opencode (mesmo schema)",
+  "type": "object",
+  "properties": {
+    "tool": { "const": "flights.search" },
+    "input": {
+      "type": "object",
+      "required": ["origin", "destination", "departAt"],
+      "properties": {
+        "origin": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "IATA origem" },
+        "destination": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "departAt": { "type": "string", "format": "date", "description": "YYYY-MM-DD" },
+        "returnAt": { "type": "string", "format": "date" },
+        "adults": { "type": "integer", "minimum": 1, "maximum": 9, "default": 1 },
+        "cabin": { "type": "string", "enum": ["economy","premium","business"], "default": "economy" },
+        "maxPrice": { "type": "number", "minimum": 0 }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["offers"],
+      "properties": {
+        "offers": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id","airline","flightNo","origin","destination","departAt","arriveAt","durationMin","stops","price","baggage","cabin","refundable"],
+            "properties": {
+              "id": { "type": "string" },
+              "airline": { "type": "string" },
+              "flightNo": { "type": "string" },
+              "origin": { "type": "string" },
+              "destination": { "type": "string" },
+              "departAt": { "type": "string", "format": "date-time" },
+              "arriveAt": { "type": "string", "format": "date-time" },
+              "durationMin": { "type": "integer" },
+              "stops": { "type": "integer" },
+              "price": {
+                "type": "object",
+                "required": ["base","taxes","total"],
+                "properties": {
+                  "base": { "type": "number" },
+                  "taxes": { "type": "number" },
+                  "total": { "type": "number" }
+                }
+              },
+              "baggage": { "type": "string" },
+              "cabin": { "type": "string" },
+              "refundable": { "type": "boolean" }
+            }
+          }
+        },
+        "error": { "type": "string" }
+      }
+    }
+  }
+}

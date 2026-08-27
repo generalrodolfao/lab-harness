@@ -1,0 +1,26 @@
+{
+  "LIS": [
+    {"day":1,"period":"manhã","attraction":"Belém: Mosteiro dos Jerónimos + Pastéis de Belém","durationMin":180,"costEstimate":45,"tip":"Chegue cedo, fila 30min"},
+    {"day":1,"period":"tarde","attraction":"Passeio de elétrico 28 + Alfama","durationMin":150,"costEstimate":20,"tip":"Compre Viva Viagem recarregável"},
+    {"day":1,"period":"noite","attraction":"Fado em Alfama (jantar)","durationMin":150,"costEstimate":80,"tip":"Reserve, lota"},
+    {"day":2,"period":"manhã","attraction":"Sintra: Palácio da Pena (bate-volta)","durationMin":360,"costEstimate":90,"tip":"Trem Rossio-Sintra 40min"},
+    {"day":2,"period":"tarde","attraction":"Quinta da Regaleira","durationMin":120,"costEstimate":35,"tip":"Tênis confortável"},
+    {"day":2,"period":"noite","attraction":"Bairro Alto — bares e miradouros","durationMin":180,"costEstimate":50,"tip":"Miradouro Santa Catarina"},
+    {"day":3,"period":"manhã","attraction":"LX Factory + Museu MAAT","durationMin":150,"costEstimate":30,"tip":"Brunch no LX"},
+    {"day":3,"period":"tarde","attraction":"Parque das Nações / Oceanário","durationMin":180,"costEstimate":70,"tip":"Oceanário 25€"},
+    {"day":3,"period":"noite","attraction":"Cais do Sodré — Time Out Market","durationMin":120,"costEstimate":60,"tip":"Chegue 19h"}
+  ],
+  "MIA": [
+    {"day":1,"period":"manhã","attraction":"South Beach + Ocean Drive","durationMin":180,"costEstimate":0,"tip":"Proteto solar"},
+    {"day":1,"period":"tarde","attraction":"Wynwood Walls","durationMin":120,"costEstimate":40,"tip":"Arte urbana"},
+    {"day":1,"period":"noite","attraction":"Little Havana — Calle Ocho","durationMin":150,"costEstimate":60,"tip":"Mojito no Ball & Chain"},
+    {"day":2,"period":"manhã","attraction":"Everglades (bate-volta)","durationMin":300,"costEstimate":120,"tip":"Airboat"},
+    {"day":2,"period":"tarde","attraction":"Vizcaya Museum","durationMin":120,"costEstimate":50,"tip":"Jardins"},
+    {"day":2,"period":"noite","attraction":"Brickell Rooftop","durationMin":120,"costEstimate":80,"tip":"Skyline"}
+  ],
+  "SCL": [
+    {"day":1,"period":"manhã","attraction":"Cerro San Cristóbal + La Chascona","durationMin":180,"costEstimate":20,"tip":"Funicular"},
+    {"day":1,"period":"tarde","attraction":"Mercado Central + Bellavista","durationMin":150,"costEstimate":40,"tip":"Pastel de jaiba"},
+    {"day":1,"period":"noite","attraction":"Bairro Lastarria","durationMin":120,"costEstimate":50,"tip":"Bar The Clinic"}
+  ]
+}

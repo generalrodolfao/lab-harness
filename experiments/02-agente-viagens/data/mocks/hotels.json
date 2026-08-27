@@ -1,0 +1,8 @@
+[
+  {"id":"HT-LIS01","name":"Hotel da Baixa","city":"LIS","nights":7,"nightly":420,"total":2940,"rating":4.6,"breakfast":true},
+  {"id":"HT-LIS02","name":"Lisbon Heritage","city":"LIS","nights":7,"nightly":580,"total":4060,"rating":4.8,"breakfast":true},
+  {"id":"HT-LIS03","name":"Hostel Rossio","city":"LIS","nights":7,"nightly":180,"total":1260,"rating":4.2,"breakfast":false},
+  {"id":"HT-MIA01","name":"Miami Beach Inn","city":"MIA","nights":5,"nightly":550,"total":2750,"rating":4.5,"breakfast":false},
+  {"id":"HT-MIA02","name":"Brickell Suites","city":"MIA","nights":5,"nightly":380,"total":1900,"rating":4.3,"breakfast":true},
+  {"id":"HT-SCL01","name":"Santiago Centro","city":"SCL","nights":4,"nightly":320,"total":1280,"rating":4.4,"breakfast":true}
+]

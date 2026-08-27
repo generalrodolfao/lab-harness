@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agente Viagens — SEM Harness (opencode direto)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>*{font-family:system-ui} </style>
+</head>
+<body class="bg-white text-zinc-800">
+<div class="bg-orange-500 text-white text-xs text-center py-2">opencode direto — <b>SEM HARNESS</b> — single-shot, sem spec, sem verifier, sem trajectory — prompt único</div>
+<header class="max-w-[900px] mx-auto px-4 py-4 flex justify-between">
+  <div class="font-bold">✈ Agente Viagens <span class="text-sm font-normal text-zinc-500">sem harness</span></div>
+  <span class="text-xs bg-zinc-100 border px-3 py-1 rounded-full">mock fake</span>
+</header>
+<main class="max-w-[900px] mx-auto px-4 pb-10">
+  <div class="bg-zinc-50 border rounded-2xl p-5">
+    <h1 class="text-2xl font-bold">Buscar passagem (sem harness)</h1>
+    <p class="text-sm text-zinc-600 mt-1">Geração direta: LLM alucina preço, sem tool, sem contrato. Compare com o com-harness.</p>
+    <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+      <input id="o" value="GRU" class="border rounded-xl px-3 py-2 font-bold uppercase" placeholder="Origem">
+      <input id="d" value="LIS" class="border rounded-xl px-3 py-2 font-bold uppercase" placeholder="Destino">
+      <input type="date" value="2026-12-15" class="border rounded-xl px-3 py-2">
+      <button onclick="buscar()" class="bg-orange-500 text-white font-bold rounded-xl">Buscar</button>
+    </div>
+    <p class="text-xs text-zinc-500 mt-2">Sem validação IATA, sem breakdown tarifa+taxas, sem ordenação garantida</p>
+  </div>
+  <div id="out" class="mt-6 grid md:grid-cols-2 gap-4"></div>
+  <div class="mt-6 bg-red-50 border border-red-200 rounded-xl p-4 text-sm">
+    <b>Diferença vs COM harness:</b>
+    <ul class="list-disc ml-5 mt-1 text-zinc-700">
+      <li>COM: 3 tools validadas (flights/hotels/itinerary) + contrato JSON Schema + verifier + state.json</li>
+      <li>SEM: 1 prompt, preço inventado, sem breakdown, sem IATA allow-list, sem roteiro</li>
+      <li>COM: Trajectory + token-meter (dsh). SEM: nada auditável</li>
+    </ul>
+  </div>
+</main>
+<script>
+function buscar(){
+  const o=document.getElementById('o').value, d=document.getElementById('d').value;
+  // alucinação proposital: sem tool, sem mock, preço random
+  const fake = [
+    {airline:"FakeAir", price: Math.floor(1800+Math.random()*800), dur:"8h", stops:0},
+    {airline:"PromoFly", price: Math.floor(1500+Math.random()*600), dur:"9h 30m", stops:1},
+  ];
+  document.getElementById('out').innerHTML = fake.map(f=>`
+    <div class="border rounded-2xl p-4 bg-white">
+      <div class="font-bold">${f.airline} • ${o}→${d}</div>
+      <div class="text-sm text-zinc-600">${f.dur} • ${f.stops} escala</div>
+      <div class="text-xl font-bold mt-2">R$ ${f.price}</div>
+      <div class="text-xs text-zinc-500">valor único (sem breakdown) — alucinação</div>
+      <button class="mt-3 w-full bg-zinc-900 text-white rounded-full py-2 text-sm">Escolher (sem state)</button>
+    </div>
+  `).join('');
+  // sem state, sem roteiro
+}
+</script>
+</body>
+</html>

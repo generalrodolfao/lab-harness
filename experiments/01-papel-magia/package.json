@@ -1,0 +1,25 @@
+{
+  "name": "papel-magia-deep-harness",
+  "version": "1.0.0",
+  "description": "Landing Papel Magia Dia das Crianças — experimento DeepSeek Harness vs opencode direto",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.1.1-rc.2"
+  },
+  "scripts": {
+    "harness:web": "dsh --profile papel-magia --no-open",
+    "harness:web:open": "dsh --profile papel-magia",
+    "harness:dump": "dsh --profile papel-magia --dump-config",
+    "harness:headless": "dsh --profile papel-magia",
+    "serve:com-harness": "npx serve com-harness -l 3001",
+    "serve:sem-harness": "npx serve sem-harness -l 3002"
+  },
+  "dsh": {
+    "harness": "deepseek",
+    "provider": "deepseek-official",
+    "model": "deepseek-chat",
+    "profile": "papel-magia",
+    "workspaceRoot": "/Users/rodolfo/projetos/deep_harness"
+  }
+}

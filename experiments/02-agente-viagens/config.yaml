@@ -1,0 +1,5 @@
+mode: mock  # mock | api (troca seam 1 linha)
+apiBase: https://api.opencode.example
+mockDir: ./data/mocks
+currency: BRL
+locale: pt-BR

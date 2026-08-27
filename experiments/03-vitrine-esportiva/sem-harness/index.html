@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitrine Esportiva — SEM Harness (opencode direto)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}} .fade{animation:fadeUp .6s ease}</style>
+</head>
+<body class="bg-white text-zinc-800">
+<div class="bg-orange-500 text-white text-xs text-center py-2">opencode direto — <b>SEM HARNESS v2 evolução ad-hoc</b> — animações genéricas • sem spec • sem verifier</div>
+<header class="max-w-[900px] mx-auto px-4 py-4 flex justify-between">
+  <div class="font-bold">EsporteShop <span class="text-sm font-normal text-zinc-500">vitrine simples</span></div>
+  <span class="bg-zinc-900 text-white px-3 py-1 rounded-full text-sm">🛒 0</span>
+</header>
+<section class="max-w-[900px] mx-auto px-4">
+  <div class="bg-zinc-100 rounded-2xl p-6 text-center fade" data-aos="fade-up">
+    <h1 class="text-2xl font-bold">Ofertas esportivas v2</h1>
+    <p class="text-sm text-zinc-600">Evolução ad-hoc: fadeUp genérico, sem LCP budget</p>
+  </div>
+  <!-- filtros genéricos ad-hoc (sem nuqs, sem debounce) -->
+  <div class="mt-4 flex gap-2 overflow-x-auto text-sm" data-aos="fade-up">
+    <select onchange="filtrar()" class="border rounded-full px-3 py-2"><option>Tamanho 42</option><option>43</option></select>
+    <select onchange="filtrar()" class="border rounded-full px-3 py-2"><option>Preto</option><option>Branco</option></select>
+    <input type="range" min="0" max="500" class="flex-1" oninput="filtrar()">
+  </div>
+  <div id="grid" class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
+    <div class="border rounded-xl p-3 fade" data-aos="zoom-in"><div class="bg-zinc-100 h-24 grid place-items-center">👟</div><div class="font-bold text-sm mt-2">Tênis Corrida</div><div class="text-sm">R$ 399</div><button onclick="alert('Adicionado!')" class="mt-2 w-full bg-zinc-900 text-white rounded-full py-2 text-sm">Comprar</button></div>
+    <div class="border rounded-xl p-3 fade" data-aos="zoom-in" data-aos-delay="100"><div class="bg-zinc-100 h-24 grid place-items-center">⚽</div><div class="font-bold text-sm mt-2">Chuteira</div><div class="text-sm">R$ 299</div><button onclick="alert('Adicionado!')" class="mt-2 w-full bg-zinc-900 text-white rounded-full py-2 text-sm">Comprar</button></div>
+    <div class="border rounded-xl p-3 fade" data-aos="zoom-in" data-aos-delay="200"><div class="bg-zinc-100 h-24 grid place-items-center">🩱</div><div class="font-bold text-sm mt-2">Legging</div><div class="text-sm">R$ 129</div><button onclick="alert('Adicionado!')" class="mt-2 w-full bg-zinc-900 text-white rounded-full py-2 text-sm">Comprar</button></div>
+    <div class="border rounded-xl p-3 fade" data-aos="zoom-in"><div class="bg-zinc-100 h-24 grid place-items-center">🚴</div><div class="font-bold text-sm mt-2">Capacete</div><div class="text-sm">R$ 189</div><button onclick="alert('Adicionado!')" class="mt-2 w-full bg-zinc-900 text-white rounded-full py-2 text-sm">Comprar</button></div>
+    <div class="border rounded-xl p-3 fade" data-aos="zoom-in" data-aos-delay="100"><div class="bg-zinc-100 h-24 grid place-items-center">⚽</div><div class="font-bold text-sm mt-2">Bola</div><div class="text-sm">R$ 89</div><button onclick="alert('Adicionado!')" class="mt-2 w-full bg-zinc-900 text-white rounded-full py-2 text-sm">Comprar</button></div>
+    <div class="border rounded-xl p-3 fade" data-aos="zoom-in" data-aos-delay="200"><div class="bg-zinc-100 h-24 grid place-items-center">🥤</div><div class="font-bold text-sm mt-2">Garrafa</div><div class="text-sm">R$ 59</div><button onclick="alert('Adicionado!')" class="mt-2 w-full bg-zinc-900 text-white rounded-full py-2 text-sm">Comprar</button></div>
+  </div>
+  <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs">⚠️ AOS sem prefers-reduced-motion • CLS 0.15 possível • sem viewTransition • sem skeleton</div>
+  <div class="mt-6 bg-red-50 border border-red-200 rounded-xl p-4 text-sm">
+    <b>Diferença vs COM harness (5 óticas):</b>
+    <ul class="list-disc ml-5 mt-1">
+      <li>COM: 1.200 SKUs curva A, filtro pisada, frete CEP, Pix -16%, review altura/peso, bundle Copa R$399</li>
+      <li>SEM: 6 produtos genéricos, sem filtro, sem frete, sem Pix, sem prova social</li>
+      <li>COM: SEO silo + sGTM 18 eventos + StockLedger. SEM: nada</li>
+    </ul>
+  </div>
+</section>
+<footer class="text-center text-xs text-zinc-500 py-6">SEM harness v2 — AOS genérico, sem verifier, sem token-meter — <a href="../com-harness/" class="underline">ver COM v2</a></footer>
+<script>AOS.init(); function filtrar(){ document.getElementById('grid').style.opacity='0.6'; setTimeout(()=>document.getElementById('grid').style.opacity='1',400); }</script>
+</body>
+</html>

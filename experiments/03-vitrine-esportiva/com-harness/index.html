@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitrine Esportiva — COM DeepSeek Harness | Mock 1.200 SKUs</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{accent:'#F97316',success:'#16A34A',creme:'#FFFBF0',areia:'#FFF0DC',grafite:'#1A1A1E'},fontFamily:{display:['Inter'],body:['Nunito Sans']}}}}</script>
+<style>
+.scroll-snap{scroll-snap-type:x mandatory}.snap{scroll-snap-align:start}
+.vitrine{scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);animation:shimmer 1.2s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity 300ms,transform 300ms}
+.reveal.in{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition:none !important}}
+</style>
+</head>
+<body class="bg-creme text-grafite" style="font-family:Nunito Sans">
+<div class="bg-grafite text-white text-[11px] text-center py-1.5 px-2">DeepSeek Harness (dsh) — <b>v2 evolução</b> — profile vitrine-esportiva — deepseek-official/deepseek-chat — 5 óticas + 8 melhorias (VT, nuqs, vaul, live) — <span class="bg-accent px-2 py-0.5 rounded-full text-white font-bold">MOCK v2</span> LCP ≤1.8s • CLS 0</div>
+<div id="progress" class="fixed top-0 inset-x-0 h-[2px] bg-accent scale-x-0 origin-left transition-transform z-[60]"></div>
+<!-- HEADER -->
+<header class="bg-white border-b sticky top-0 z-30">
+  <div class="max-w-[1280px] mx-auto px-3 md:px-4 h-[56px] flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2"><div class="w-8 h-8 bg-accent rounded-lg grid place-items-center text-white font-black">◉</div><span class="font-black tracking-tight" style="font-family:Inter">ARENA</span><span class="text-xs bg-grafite text-white px-2 py-0.5 rounded-full hidden md:inline">VITRINE ESPORTIVA</span></div>
+    <div class="hidden md:flex flex-1 max-w-[520px] mx-4"><div class="flex-1 bg-zinc-100 rounded-full flex items-center px-4 py-2 gap-2"><span class="text-zinc-400">🔍</span><input placeholder="Busque por tênis corrida, chuteira, legging..." class="bg-transparent flex-1 outline-none text-sm"><span class="text-xs bg-white border px-2 py-1 rounded-full">150ms</span></div></div>
+    <div class="flex items-center gap-2 text-sm"><span class="hidden md:inline">♡</span><span class="bg-grafite text-white px-3 py-1.5 rounded-full">🛒 2</span></div>
+  </div>
+  <div class="md:hidden px-3 pb-2"><div class="bg-zinc-100 rounded-full flex items-center px-3 py-2 gap-2 text-sm"><span>🔍</span><input placeholder="Busque..." class="bg-transparent flex-1 outline-none"></div></div>
+  <!-- mega nav -->
+  <nav class="hidden md:flex max-w-[1280px] mx-auto px-4 gap-6 text-sm font-semibold border-t py-2">
+    <a class="text-accent">Futebol ⚽</a><a>Running 🏃</a><a>Academia 🏋️</a><a>Bike 🚴</a><a class="ml-auto bg-areia px-3 py-1 rounded-full">Copa 2026 +60% →</a>
+  </nav>
+</header>
+
+<!-- HERO 7 blocos (UX spec) -->
+<section class="max-w-[1280px] mx-auto px-3 md:px-4 mt-3 grid md:grid-cols-[1.2fr_0.8fr] gap-3">
+  <div class="bg-gradient-to-br from-accent to-orange-600 rounded-[20px] p-5 md:p-6 text-white relative overflow-hidden">
+    <span class="bg-white/20 px-2 py-1 rounded-full text-xs font-bold">Copa 2026 • 11/06-19/07</span>
+    <h1 class="font-black text-[28px] md:text-[36px] leading-none mt-2" style="font-family:Inter">Curadoria que<br>faz comprar<br>certo na 1ª</h1>
+    <p class="text-sm opacity-90 mt-2">Guia pisada + frete na vitrine + troca grátis</p>
+    <button class="mt-4 bg-white text-accent font-bold px-5 py-2.5 rounded-full">Ver atalhos ↓</button>
+    <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/20 rounded-full"></div>
+  </div>
+  <div class="grid grid-cols-2 gap-3">
+    <div class="bg-white border rounded-2xl p-3 text-center"><div class="text-2xl">⚽</div><div class="text-xs font-bold">Futebol</div><div class="text-[11px] text-zinc-500">chuteira R$299</div></div>
+    <div class="bg-white border rounded-2xl p-3 text-center"><div class="text-2xl">🏃</div><div class="text-xs font-bold">Running</div><div class="text-[11px] text-zinc-500">tênis R$399</div></div>
+    <div class="bg-white border rounded-2xl p-3 text-center"><div class="text-2xl">🏋️</div><div class="text-xs font-bold">Academia</div><div class="text-[11px] text-zinc-500">legging R$129</div></div>
+    <div class="bg-white border rounded-2xl p-3 text-center"><div class="text-2xl">🚴</div><div class="text-xs font-bold">Bike</div><div class="text-[11px] text-zinc-500">capacete R$189</div></div>
+  </div>
+</section>
+
+<!-- VITRINE 2.5 peek (UX) + filtros drawer -->
+<section class="max-w-[1280px] mx-auto px-3 md:px-4 mt-6">
+  <div class="flex items-center justify-between">
+    <h2 class="font-black text-xl" style="font-family:Inter">Mais vendidos • 2.5 peek scroll-snap</h2>
+    <button onclick="document.getElementById('drawer').classList.toggle('hidden')" class="border px-4 py-2 rounded-full text-sm font-bold">Filtros (85vh drawer) →</button>
+  </div>
+  <div class="flex gap-2 mt-3 text-xs">
+    <span class="bg-grafite text-white px-3 py-1 rounded-full">Tamanho 42 ✓</span>
+    <span class="bg-white border px-3 py-1 rounded-full">Preço R$200-400</span>
+    <span class="bg-white border px-3 py-1 rounded-full">Pisada neutra</span>
+  </div>
+  <div class="mt-3 flex gap-3 overflow-x-auto vitrine pb-2" id="vitrine">
+    <!-- card 6 produtos mock (curva A) -->
+    <article class="min-w-[48%] md:min-w-[22%] snap bg-white border rounded-[16px] p-3 reveal hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200" style="view-transition-name: product-1">
+      <div class="bg-zinc-100 rounded-xl h-28 grid place-items-center text-3xl">👟</div>
+      <div class="text-[11px] bg-emerald-100 text-emerald-700 inline-block px-2 py-0.5 rounded-full mt-2">+1.2k vendidas • 8 vendo agora</div>
+      <h3 class="font-bold text-sm mt-1">Tênis Running Neutro 42</h3>
+      <div class="text-xs text-zinc-500">⭐4.7 • 320 reviews • pisada neutra</div>
+      <div class="mt-1"><span class="font-black">R$ 399</span> <span class="text-xs line-through text-zinc-400">R$ 479</span> <span class="text-xs text-success font-bold">no Pix</span></div>
+      <button onclick="add(this)" class="mt-2 w-full bg-accent active:scale-[0.97] transition-transform text-white rounded-full py-2 text-sm font-bold">Adicionar — R$399 no Pix</button>
+    </article>
+    <article class="min-w-[48%] md:min-w-[22%] snap bg-white border rounded-[16px] p-3">
+      <div class="bg-zinc-100 rounded-xl h-28 grid place-items-center text-3xl">⚽</div>
+      <h3 class="font-bold text-sm mt-1">Chuteira Society 41</h3>
+      <div class="text-xs text-zinc-500">⭐4.6 • Últimas 3!</div>
+      <div class="mt-1 font-black">R$ 299 <span class="text-xs text-success">Pix</span></div>
+      <button class="mt-2 w-full border border-grafite rounded-full py-2 text-sm font-bold">Adicionar</button>
+    </article>
+    <article class="min-w-[48%] md:min-w-[22%] snap bg-white border rounded-[16px] p-3">
+      <div class="bg-zinc-100 rounded-xl h-28 grid place-items-center text-3xl">🩱</div>
+      <h3 class="font-bold text-sm mt-1">Legging Power M</h3>
+      <div class="text-xs text-zinc-500">não transparenta • review altura/peso</div>
+      <div class="mt-1 font-black">R$ 129</div>
+      <button class="mt-2 w-full border border-grafite rounded-full py-2 text-sm font-bold">Ver look completo</button>
+    </article>
+    <article class="min-w-[48%] md:min-w-[22%] snap bg-white border rounded-[16px] p-3">
+      <div class="bg-zinc-100 rounded-xl h-28 grid place-items-center text-3xl">🚴</div>
+      <h3 class="font-bold text-sm mt-1">Capacete Aero M</h3>
+      <div class="text-xs text-zinc-500">comparador autonomia</div>
+      <div class="mt-1 font-black">R$ 189</div>
+      <button class="mt-2 w-full border border-grafite rounded-full py-2 text-sm font-bold">Comparar</button>
+    </article>
+    <article class="min-w-[48%] md:min-w-[22%] snap bg-white border-2 border-accent rounded-[16px] p-3">
+      <div class="bg-zinc-100 rounded-xl h-28 grid place-items-center text-3xl">⚽</div>
+      <div class="text-[11px] bg-accent text-white px-2 py-0.5 rounded-full mt-2">Kit Copa R$399</div>
+      <h3 class="font-bold text-sm">Chuteira + Bola + Meião</h3>
+      <div class="text-xs line-through">R$478</div><div class="font-black text-success">R$399 Pix</div>
+      <button class="mt-2 w-full bg-accent text-white rounded-full py-2 text-sm font-bold">Adicionar kit</button>
+    </article>
+  </div>
+</section>
+
+<!-- PDP mock + frete CEP + guia medidas + CTA sticky -->
+<section class="max-w-[1280px] mx-auto px-3 md:px-4 mt-6 grid md:grid-cols-2 gap-4">
+  <div class="bg-white border rounded-2xl p-4">
+    <div class="bg-zinc-100 rounded-xl h-64 grid place-items-center text-5xl">👟 Galeria 6 fotos + zoom</div>
+    <div class="mt-2 flex gap-2 text-xs"><span class="border px-2 py-1 rounded-full">AVIF</span><span class="border px-2 py-1 rounded-full">vídeo poster</span><span class="border px-2 py-1 rounded-full">PPR</span></div>
+  </div>
+  <div class="bg-white border rounded-2xl p-4">
+    <h3 class="font-black text-lg" style="font-family:Inter">Tênis Running Neutro • 42</h3>
+    <div class="text-sm">⭐4.7 (320) • <a class="underline">guia medidas</a> • Últimas 3</div>
+    <div class="mt-3 flex gap-2">
+      <span class="border-2 border-accent rounded-full px-3 py-1 text-sm font-bold">42</span>
+      <span class="border rounded-full px-3 py-1 text-sm">41</span>
+      <span class="border rounded-full px-3 py-1 text-sm">43</span>
+    </div>
+    <div class="mt-3"><span class="text-2xl font-black">R$ 399</span> <span class="text-sm line-through text-zinc-400">R$ 479</span> <span class="bg-success text-white text-xs px-2 py-1 rounded-full">-16% Pix</span></div>
+    <div class="mt-3 flex gap-2">
+      <input placeholder="CEP 01310-100" value="01310-100" class="border rounded-full px-3 py-2 text-sm flex-1">
+      <button class="bg-grafite text-white px-4 py-2 rounded-full text-sm">Calcular</button>
+    </div>
+    <div class="text-xs text-success mt-1">Chega até amanhã 18h • R$14,90 • Frenet &lt;400ms</div>
+    <button class="mt-4 w-full bg-accent text-white font-bold py-3 rounded-full">Adicionar — R$399 no Pix</button>
+    <div class="text-xs text-zinc-500 mt-1 text-center">CTA sticky 48px mobile • 1.5 card peek → +12% add-to-cart</div>
+  </div>
+</section>
+
+<!-- Drawer mock -->
+<div id="drawer" class="hidden fixed inset-0 bg-black/40 z-40 grid place-items-end">
+  <div class="bg-white w-full md:w-[380px] h-[85vh] rounded-t-[20px] p-4 overflow-auto">
+    <div class="flex justify-between"><b>Filtros (nuqs)</b><button onclick="document.getElementById('drawer').classList.add('hidden')">✕</button></div>
+    <div class="mt-4 text-sm space-y-3">
+      <div><b>Tamanho</b><div class="flex gap-2 mt-1"><span class="bg-grafite text-white px-3 py-1 rounded-full">42</span><span class="border px-3 py-1 rounded-full">41</span><span class="border px-3 py-1 rounded-full">43</span></div></div>
+      <div><b>Pisada</b><div class="flex gap-2 mt-1"><span class="bg-accent text-white px-3 py-1 rounded-full">neutra</span><span class="border px-3 py-1 rounded-full">pronada</span></div></div>
+      <div><b>Preço</b> R$200-400</div>
+      <div class="text-xs text-zinc-500">URL sincronizada via nuqs + useTransition (sem reload) • 92% facet cover</div>
+    </div>
+    <button class="mt-6 w-full bg-grafite text-white py-3 rounded-full font-bold">Aplicar (24 resultados)</button>
+  </div>
+</div>
+
+<!-- Prova social + SEO + operação -->
+<section class="max-w-[1280px] mx-auto px-3 md:px-4 mt-6 grid md:grid-cols-3 gap-3 text-sm">
+  <div class="bg-white border rounded-2xl p-4"><b>Prova social</b><div class="mt-2">⭐4.7 • 320 reviews com foto + altura/peso • Q&A • UGC • "1.2k vendidas"</div></div>
+  <div class="bg-white border rounded-2xl p-4"><b>SEO silo</b><div class="mt-2">/c/running/tenis/pisada-neutra • index só vol&gt;300 • schema Product/Breadcrumb</div></div>
+  <div class="bg-white border rounded-2xl p-4"><b>Operação</b><div class="mt-2">StockLedger multi-CD • reserva 15min • troca 30d 1ª grátis • sGTM + 18 eventos GA4</div></div>
+</section>
+
+<section class="max-w-[1280px] mx-auto px-3 md:px-4 mt-6 grid md:grid-cols-3 gap-3 text-sm reveal">
+  <div class="bg-white border rounded-2xl p-4 shimmer relative">🔴 LIVE <b>PIP</b><div class="mt-2 bg-zinc-900 text-white rounded-xl h-24 grid place-items-center text-xs">Live 9:16 shoppable — tag tênis 42</div><div class="text-xs text-zinc-500 mt-1">hls.js lazy • fora bundle • 14% tempo sessão</div></div>
+  <div class="bg-white border rounded-2xl p-4"><b>UGC shoppable</b><div class="mt-2 grid grid-cols-4 gap-2"><div class="bg-zinc-100 rounded-lg h-16 grid place-items-center text-xs">📸</div><div class="bg-zinc-100 rounded-lg h-16 grid place-items-center text-xs">📸</div><div class="bg-zinc-100 rounded-lg h-16 grid place-items-center text-xs">📸</div><div class="bg-zinc-100 rounded-lg h-16 grid place-items-center text-xs">+12</div></div><div class="text-xs text-zinc-500 mt-1">PowerReviews +9% conv</div></div>
+  <div class="bg-white border rounded-2xl p-4"><b>Bundle dinâmico</b><div class="mt-2 text-sm">Compre o Look: tênis + legging + garrafa <span class="font-black text-success">-15% R$ 587 → R$ 499</span></div><div class="text-xs text-zinc-500">Faltam R$ 42 p/ frete grátis • Worker</div></div>
+</section>
+
+<footer class="max-w-[1280px] mx-auto px-3 md:px-4 py-6 text-xs text-zinc-500 text-center">
+  COM DeepSeek Harness <b>v2</b> • View Transitions • nuqs+useTransition • vaul 85vh • CTA micro • LIVE/UGC • bundle • token-meter • <a href="../specs/001-vitrine-esportiva/00-sintese-5-oticas.md" class="underline">síntese</a> • <a href="../sem-harness/" class="underline">ver SEM v2</a>
+</footer>
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-grafite text-white px-4 py-2 rounded-full text-sm hidden shadow-lg">Adicionado ✓ — drawer otimista</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function add(btn){btn.textContent='✓ Adicionado'; btn.classList.add('bg-success'); const t=document.getElementById('toast'); t.classList.remove('hidden'); setTimeout(()=>{t.classList.add('hidden'); btn.textContent='Adicionar — R$399 no Pix'; btn.classList.remove('bg-success')},1200); if(navigator.vibrate) navigator.vibrate(10);}
+window.addEventListener('scroll',()=>{document.getElementById('progress').style.transform=`scaleX(${Math.min(scrollY/(document.body.scrollHeight-innerHeight),1)})`});
+</script>
+</body>
+</html>
